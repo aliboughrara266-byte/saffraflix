@@ -1,0 +1,138 @@
+/* admin.css - Styles for admin panel */
+body {
+    background: #0a0a0f;
+    color: #fff;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 20px;
+}
+a {
+    color: #f5c842;
+    text-decoration: none;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px;
+    text-align: left;
+}
+th {
+    background: rgba(255,255,255,0.05);
+}
+.btn {
+    padding: 8px 16px;
+    background: #e8193c;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+.admin-link-margin {
+    margin-left: 10px;
+}
+.admin-edit-link {
+    color: #3498db;
+    text-decoration: underline;
+}
+/* Form Styles for Add/Edit Media */
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 4px;
+    font-family: inherit;
+}
+.form-group textarea {
+    resize: vertical;
+}
+.success-msg {
+    color: #2ecc71;
+    margin-bottom: 15px;
+}
+.error-msg {
+    color: red;
+    margin-bottom: 15px;
+}
+.btn-submit {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+}
+/* Reused styling for add_media and edit_media forms */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #13131f;
+    padding: 30px;
+    border-radius: 12px;
+}
+.form-container input, .form-container select, .form-container textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 5px;
+}
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    background: #e8193c;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.danger-btn {
+    background: transparent;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+.danger-btn:hover {
+    background: rgba(231, 76, 60, 0.1);
+}
+
+/* Logo visibility logic */
+.logo-light { display: none; }
+.logo-dark { display: block; }
+
+body.light-theme .logo-light { display: block; }
+
+.search-bar {
+    width: 100%;
+    padding: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}

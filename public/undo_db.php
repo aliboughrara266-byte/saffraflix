@@ -1,0 +1,1 @@
+<?php require_once '../config/db.php'; $pdo->exec('DROP TABLE IF EXISTS favorites;'); ?>

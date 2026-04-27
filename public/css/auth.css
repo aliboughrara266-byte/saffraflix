@@ -1,0 +1,524 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Bebas+Neue&display=swap');
+
+/* ── Base Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #07070f;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ══════════════════════════════════════
+   SPLIT LAYOUT
+══════════════════════════════════════ */
+.split-body {
+    display: block;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.split-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ── Left Panel ── */
+.split-left {
+    flex: 1;
+    background: url('../img/login_hero_bg.png') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Animated gradient overlay */
+.left-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+        rgba(7,7,15,0.85) 0%,
+        rgba(140,10,35,0.45) 50%,
+        rgba(7,7,15,0.9) 100%);
+    z-index: 1;
+}
+
+/* Floating orbs behind the card */
+.split-left::before,
+.split-left::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    animation: orbFloat 8s ease-in-out infinite alternate;
+}
+.split-left::before {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,25,60,0.35) 0%, transparent 70%);
+    top: -100px; left: -100px;
+}
+.split-left::after {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(200,10,130,0.25) 0%, transparent 70%);
+    bottom: -80px; right: 10%;
+    animation-delay: -4s;
+}
+
+.left-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 55px 50px;
+    background: rgba(7, 7, 15, 0.45);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,0.08);
+    max-width: 78%;
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.6),
+        0 0 0 1px rgba(232,25,60,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    animation: slideUp 1s cubic-bezier(.23,1,.32,1) forwards;
+}
+
+.left-branding {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.left-branding .brand-icon {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 12px rgba(232,25,60,0.8));
+}
+
+.left-content h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    letter-spacing: 5px;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 30%, #e8193c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 20px rgba(232, 25, 60, 0.4));
+}
+
+.left-tagline {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 35px;
+    max-width: 360px;
+    margin-inline: auto;
+}
+
+.left-features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+
+.left-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.04);
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s ease;
+}
+.left-feature-item:hover {
+    background: rgba(232,25,60,0.1);
+    border-color: rgba(232,25,60,0.3);
+    transform: translateX(6px);
+}
+
+.left-feature-item .feat-icon {
+    font-size: 1.2rem;
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #e8193c, #a0102a);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(232,25,60,0.35);
+}
+
+/* ── Right Panel ── */
+.split-right {
+    width: 480px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #09090f 0%, #0d0d1a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: -20px 0 60px rgba(0,0,0,0.7);
+    z-index: 5;
+}
+
+/* Subtle red accent line on the left border */
+.split-right::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 15%; bottom: 15%;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, #e8193c, transparent);
+    box-shadow: 0 0 20px rgba(232,25,60,0.5);
+}
+
+.split-right .card {
+    width: 82%;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    animation: slideIn 0.8s cubic-bezier(.23,1,.32,1) forwards;
+}
+
+/* ── Login Card Content ── */
+.card-header {
+    margin-bottom: 36px;
+    text-align: center;
+}
+.card-header .welcome-back {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #e8193c;
+    margin-bottom: 8px;
+    display: block;
+}
+.card-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+}
+.card-header p {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.9rem;
+    margin-top: 6px;
+}
+
+/* ── Input Fields ── */
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+.input-group .input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.3);
+    font-size: 1rem;
+    pointer-events: none;
+    transition: color 0.3s;
+}
+.input-group input {
+    width: 100%;
+    padding: 16px 16px 16px 46px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #fff;
+    border-radius: 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+.input-group input::placeholder { color: rgba(255,255,255,0.25); }
+.input-group input:focus {
+    background: rgba(232,25,60,0.06);
+    border-color: rgba(232,25,60,0.5);
+    box-shadow: 0 0 0 4px rgba(232,25,60,0.08), 0 0 20px rgba(232,25,60,0.1);
+}
+.input-group input:focus + .input-icon,
+.input-group:focus-within .input-icon {
+    color: #e8193c;
+}
+
+/* override old input rule */
+input {
+    width: 100%;
+    padding: 16px 16px 16px 46px;
+    margin: 0;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #fff;
+    border-radius: 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* ── Auth Options (Remember Me) ── */
+.auth-options {
+    margin: 20px 0;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.checkbox-container {
+    display: block;
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 0px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0; width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 20px;
+    width: 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #e8193c;
+    border-color: #e8193c;
+    box-shadow: 0 0 10px rgba(232, 25, 60, 0.4);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-container:hover {
+    color: #fff;
+}
+
+/* ── Captcha Container ── */
+.captcha-container {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+}
+
+.captcha-container label {
+    display: block;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 12px;
+}
+
+.captcha-container label strong {
+    color: #e8193c;
+    font-size: 1.1rem;
+}
+
+.captcha-container .input-group {
+    margin-bottom: 0;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #e8193c 0%, #a80f2a 100%);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(232,25,60,0.4);
+}
+.btn-login::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(232,25,60,0.55);
+}
+.btn-login:hover::after { opacity: 1; }
+.btn-login:active { transform: translateY(0); }
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #e8193c 0%, #a80f2a 100%);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(232,25,60,0.4);
+}
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(232,25,60,0.55);
+}
+
+/* ── Divider ── */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: rgba(255,255,255,0.2);
+    font-size: 0.8rem;
+}
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+}
+
+/* ── Footer links ── */
+.card-footer {
+    text-align: center;
+    margin-top: 28px;
+}
+.card-footer p {
+    color: rgba(255,255,255,0.35);
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+}
+
+a {
+    color: #e8193c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+a:hover { color: #ff4060; text-decoration: underline; }
+
+.error-msg {
+    background: rgba(232,25,60,0.1);
+    border: 1px solid rgba(232,25,60,0.25);
+    color: #ff6080;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    text-align: left;
+}
+
+/* ── Logo ── */
+.auth-logo-container { text-align: center; margin-bottom: 20px; }
+.auth-logo-img {
+    max-height: 60px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(232, 25, 60, 0.4));
+}
+.auth-logo-text {
+    display: none;
+    margin: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #fff, #e8193c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Old card used on register ── */
+.card {
+    background: rgba(13,13,26,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    width: 340px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── Animations ── */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes orbFloat {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.1); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .split-left { display: none; }
+    .split-right { width: 100%; }
+    .split-right .card { width: 90%; max-width: 400px; }
+}
